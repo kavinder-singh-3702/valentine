@@ -51,18 +51,32 @@ export const VALENTINE_WEEK_DAYS = [
   {
     monthDay: '02-09',
     name: 'Chocolate Day',
-    title: 'Sweetness Check',
+    title: 'Choco Mood Check',
     teaser: 'A chocolate box is waiting to be opened.',
     lateLine: LAPTOP_LATE_LINE,
     themeKey: 'chocolate',
     interactionType: 'chocoReveal',
     content: {
-      intro: 'Pick a chocolate and I will tell you why you are sweeter, Billauta.',
+      intro: 'Chocolate Day hai meri Billauta, aaj tum choose karo aur Billu full filmy reaction dega.',
+      tease: 'Kitni chocolates chahiye? Smart answer do warna roast mode on ho jayega.',
       surprises: [
-        'You are my comfort after every hard day.',
-        'You make me kinder without ever asking for it.',
-        'Your name on my phone still makes me smile.',
-        'With you, even silence feels warm and safe.'
+        'Ek chocolate pick? Wah, classy choice. Tum khud hi itni sweet ho.',
+        'Do chocolates? Balanced queen. Sweet bhi, health-conscious bhi.',
+        'Teen chocolates? Aaj full mast mood mein ho, aur mujhe yahi version pasand hai.',
+        'Theek hai, ispe Billu ko strict hona padega.'
+      ],
+      flirtyReplies: [
+        'Itni pyari smile ke saath tum chocolate nahi, meri attention deserve karti ho.',
+        'Tum aur main, half chocolate-half long drive type combo.',
+        'Ab tum officially meri premium sweet tooth partner ho.',
+        'Scolding alag hai, pyaar utna hi zyada hai samjhi Babbu?'
+      ],
+      moodLevels: [
+        'Bas warm-up chal raha hai',
+        'Soft sweet mode',
+        'Flirty sugar rush',
+        'Dil garden garden',
+        'Too much sweetness alert'
       ]
     }
   },

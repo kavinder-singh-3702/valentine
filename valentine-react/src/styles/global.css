@@ -384,8 +384,67 @@ body {
 }
 
 .rose-quote.show {
-  max-height: 320px;
+  max-height: 960px;
   opacity: 1;
+}
+
+.rose-main {
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+.rose-confession {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.rose-stage {
+  margin-top: 0.65rem;
+  position: relative;
+  min-height: 120px;
+  border-radius: 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background:
+    radial-gradient(circle at 18% 28%, color-mix(in srgb, var(--accent) 18%, #fff), transparent 36%),
+    radial-gradient(circle at 83% 20%, color-mix(in srgb, var(--accent) 16%, #fff), transparent 40%),
+    linear-gradient(140deg, color-mix(in srgb, var(--accent) 9%, #fff), color-mix(in srgb, var(--accent) 4%, #fff));
+  overflow: hidden;
+}
+
+.rose-bloom {
+  position: absolute;
+  left: var(--left);
+  bottom: 9px;
+  font-size: var(--size);
+  animation: roseSway 2.8s ease-in-out infinite;
+  animation-delay: var(--delay);
+  filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--accent) 35%, transparent));
+}
+
+.rose-petal {
+  position: absolute;
+  left: var(--left);
+  top: -12px;
+  color: color-mix(in srgb, var(--accent) 58%, #fff);
+  font-size: 0.88rem;
+  opacity: 0.62;
+  animation: petalFall var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+.rose-level {
+  margin-top: 0.55rem;
+  font-weight: 700;
+}
+
+.rose-upgrade {
+  margin-top: 0.2rem;
+}
+
+.rose-upgrade:disabled {
+  opacity: 0.7;
+  cursor: default;
 }
 
 .rose-quote ul {
@@ -403,13 +462,83 @@ body {
   gap: 0.55rem;
 }
 
+.choco-experience {
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 0.82rem;
+  background: color-mix(in srgb, var(--accent) 6%, #fff);
+  padding: 0.7rem;
+}
+
+.choco-intro {
+  margin-top: 0;
+  font-weight: 700;
+}
+
+.choco-tease {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
 .choco-piece {
   border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  background: color-mix(in srgb, var(--accent) 7%, #fff);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 8%, #fff),
+    color-mix(in srgb, var(--accent) 18%, #fff)
+  );
   border-radius: 0.65rem;
   padding: 0.5rem;
   font-weight: 700;
   cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.choco-piece:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 8px 16px -14px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.choco-stage {
+  margin-top: 0.62rem;
+  min-height: 118px;
+  border-radius: 0.78rem;
+  border: 1px dashed color-mix(in srgb, var(--accent) 44%, transparent);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 22%, color-mix(in srgb, var(--accent) 16%, #fff), transparent 35%),
+    radial-gradient(circle at 80% 24%, color-mix(in srgb, var(--accent) 16%, #fff), transparent 38%),
+    linear-gradient(140deg, color-mix(in srgb, var(--accent) 6%, #fff), color-mix(in srgb, var(--accent) 2%, #fff));
+}
+
+.choco-drop {
+  position: absolute;
+  left: var(--left);
+  top: -14px;
+  font-size: 1.04rem;
+  animation: chocoFall var(--duration) linear infinite;
+  animation-delay: var(--delay);
+  filter: drop-shadow(0 3px 4px rgba(74, 38, 17, 0.25));
+}
+
+.choco-heart {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 1.2rem;
+  animation: chocoPulse 1s ease-in-out infinite;
+}
+
+.choco-level {
+  margin-top: 0.52rem;
+  font-weight: 700;
+}
+
+.choco-flirty {
+  margin-top: 0.45rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--accent) 78%, #2b0b19);
 }
 
 .reveal-copy {
@@ -841,6 +970,54 @@ body {
   }
   50% {
     transform: translateY(-6px) scale(1.24);
+  }
+}
+
+@keyframes roseSway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(138px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes chocoFall {
+  0% {
+    transform: translateY(-14px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(138px) rotate(26deg);
+    opacity: 0;
+  }
+}
+
+@keyframes chocoPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
   }
 }
 

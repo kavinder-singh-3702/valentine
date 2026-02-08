@@ -35,7 +35,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: /today is propose day \(feb 8\)/i })).toBeInTheDocument()
     expect(screen.getByText('A Rose For My Love')).toBeInTheDocument()
     expect(screen.getByText(/I'm late because my laptop gave up/i)).toBeInTheDocument()
-    expect(screen.queryByText('Sweetness Check')).not.toBeInTheDocument()
+    expect(screen.queryByText('Choco Mood Check')).not.toBeInTheDocument()
     expect(container.querySelectorAll('.day-chip-locked').length).toBe(6)
     expect(screen.getByText(/come back on feb 9 to check what's waiting for you/i)).toBeInTheDocument()
     expect(screen.getByText('Chocolate Day')).toBeInTheDocument()

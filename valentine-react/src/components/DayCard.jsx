@@ -5,6 +5,7 @@ import CelebrationScreen from './CelebrationScreen'
 import { formatMonthDay } from '../utils/valentineDate'
 
 const SPECIAL_VALENTINE_CODE = '4569'
+const CHOCO_SCOLD_MESSAGE = '4 chochlate mat kaha mote daat khrab ho jayenge, diet dekh and helathy kha'
 
 function RoseBloom({ content }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -86,27 +87,65 @@ function RoseBloom({ content }) {
 
 function ChocolateReveal({ content }) {
   const [selected, setSelected] = useState(-1)
+  const [sweetnessScore, setSweetnessScore] = useState(0)
+  const [pickCount, setPickCount] = useState(0)
   const isScoldChoice = selected === 3
   const revealMessage = isScoldChoice
-    ? '4 chochlate mat kaha mote daat khrab ho jayenge, diet dekh and helathy kha'
+    ? CHOCO_SCOLD_MESSAGE
     : content.surprises[selected]
+  const flirtyMessage = selected >= 0 ? content.flirtyReplies?.[selected] : ''
+  const chocoDrops = Array.from({ length: Math.max(4, Math.min(sweetnessScore, 18)) }, (_, index) => index)
+
+  const pickChocolate = (index) => {
+    setSelected(index)
+    setSweetnessScore((current) => Math.min(current + index + 1, 20))
+    setPickCount((current) => current + 1)
+  }
 
   return (
-    <div className="mini-interaction">
-      <p>{content.intro}</p>
+    <div className="mini-interaction choco-experience">
+      <p className="choco-intro">{content.intro}</p>
+      {content.tease ? <p className="choco-tease">{content.tease}</p> : null}
+
       <div className="choco-grid">
         {content.surprises.map((_, index) => (
           <button
             key={`choco-${index}`}
             type="button"
             className="choco-piece"
-            onClick={() => setSelected(index)}
+            onClick={() => pickChocolate(index)}
           >
             🍫 {index + 1}
           </button>
         ))}
       </div>
+
+      <div className="choco-stage" aria-hidden="true">
+        {chocoDrops.map((drop) => (
+          <span
+            key={`choco-drop-${drop}`}
+            className="choco-drop"
+            style={{
+              '--left': `${6 + (drop % 6) * 16}%`,
+              '--delay': `${(drop % 5) * 0.16}s`,
+              '--duration': `${2.8 + (drop % 4) * 0.35}s`
+            }}
+          >
+            🍫
+          </span>
+        ))}
+        {pickCount >= 3 ? <span className="choco-heart">💘</span> : null}
+      </div>
+
+      <div className="meter" aria-label="Chocolate mood meter" role="progressbar" aria-valuenow={sweetnessScore * 5}>
+        <span style={{ width: `${Math.min((sweetnessScore / 20) * 100, 100)}%` }} />
+      </div>
+      <p className="choco-level">
+        Mood meter: <strong>{content.moodLevels?.[Math.min(Math.floor(sweetnessScore / 5), 4)] ?? 'Bas warm-up chal raha hai'}</strong>
+      </p>
+
       {selected >= 0 ? <p className={`reveal-copy ${isScoldChoice ? 'reveal-copy-scold' : ''}`}>{revealMessage}</p> : null}
+      {flirtyMessage ? <p className="choco-flirty">{flirtyMessage}</p> : null}
     </div>
   )
 }
