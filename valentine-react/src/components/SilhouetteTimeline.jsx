@@ -8,7 +8,8 @@ export default function SilhouetteTimeline({ day }) {
         <p className="day-date">{formatMonthDay(day.calendarDate)}</p>
       </div>
       <h2 className="day-title">{day.name}</h2>
-      <p className="silhouette-copy">A special chapter is waiting for this day.</p>
+      <p className="silhouette-copy">Come back on {formatMonthDay(day.calendarDate)} to check what&apos;s waiting for you.</p>
+      <p className="silhouette-copy">{day.teaser}</p>
       <div className="silhouette-bars" aria-hidden="true">
         <span />
         <span />

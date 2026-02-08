@@ -56,7 +56,7 @@ export default function App({ todayOverride = null }) {
     onNo: () => setNoClickCount((count) => count + 1),
     onYes: () => setProposalAccepted(true)
   }
-  const previewAllDays = true
+  const previewAllDays = false
 
   return (
     <div className={`app-shell theme-${themeKey}`}>

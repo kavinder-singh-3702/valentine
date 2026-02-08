@@ -173,8 +173,15 @@ body {
   border: 1px solid color-mix(in srgb, var(--accent) 33%, transparent);
   background: color-mix(in srgb, var(--card) 86%, transparent);
   border-radius: 1rem;
-  padding: 0.95rem;
+  padding: 0.95rem 1rem 1.05rem;
   margin-bottom: 1rem;
+}
+
+.story-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
 }
 
 .story-kicker {
@@ -186,24 +193,71 @@ body {
   color: var(--muted);
 }
 
-.story-line {
+.story-title {
   margin: 0.42rem 0 0;
-  font-size: clamp(1.08rem, 2.3vw, 1.3rem);
+  font-size: clamp(1.2rem, 2.8vw, 1.56rem);
+  line-height: 1.2;
+}
+
+.story-date {
+  margin: 0.28rem 0 0;
+  display: inline-block;
+  padding: 0.2rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  background: color-mix(in srgb, var(--accent) 11%, #fff);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.story-line {
+  margin: 0.48rem 0 0;
+  font-size: clamp(1.04rem, 2.2vw, 1.2rem);
+  line-height: 1.35;
   font-weight: 600;
 }
 
-.story-controls {
-  margin-top: 0.65rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
+.story-line-soft {
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .story-progress {
   margin: 0;
   color: var(--muted);
   font-weight: 700;
+}
+
+.story-pills {
+  margin-top: 0.72rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.story-pill {
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 7%, #fff);
+  border-radius: 999px;
+  padding: 0.24rem 0.58rem;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+
+.story-pill.active {
+  background: color-mix(in srgb, var(--accent) 20%, #fff);
+  border-color: color-mix(in srgb, var(--accent) 58%, transparent);
+}
+
+.story-controls {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.65rem;
 }
 
 .timeline {
@@ -361,6 +415,10 @@ body {
 .reveal-copy {
   margin-top: 0.65rem;
   font-weight: 600;
+}
+
+.reveal-copy-scold {
+  color: #a12323;
 }
 
 .meter {

@@ -11,13 +11,24 @@ export const VALENTINE_WEEK_DAYS = [
     interactionType: 'roseBloom',
     content: {
       intro:
-        'Babbu, every rose in the world still loses to your smile. This is day one of a story written only for you.',
+        'Babbu, you kept asking me for roses and flowers all this time, and your Billu kept messing up.',
+      confession:
+        'Sometimes I forgot. Sometimes I brought the cheap ones. And yes, your complaints were absolutely valid.',
       lines: [
-        'You make ordinary moments feel like festivals.',
-        'Your laugh stays with me long after the call ends.',
-        'If I could send one rose per heartbeat, I would still fall short.'
+        'No more cheap bouquet energy, only proper effort for you.',
+        'From now on, roses should look as special as your smile.',
+        'I love when you complain to me, even that sounds cute.',
+        'Today, your Billauta is officially on premium flower duty forever.'
       ],
-      buttonLabel: 'Let the rose bloom'
+      buttonLabel: 'Open my rose confession',
+      upgradeLabel: 'Upgrade bouquet',
+      bouquetLevels: [
+        'Budget bouquet (the one you roast me for)',
+        'Decent bouquet',
+        'Soft romantic bouquet',
+        'Premium red roses',
+        'Babbu queen bouquet unlocked'
+      ]
     }
   },
   {
@@ -31,8 +42,8 @@ export const VALENTINE_WEEK_DAYS = [
     content: {
       greeting: 'To: Babbu (my Billauta)',
       body: [
-        'You are the calm in my chaos and the color in my routine.',
-        'I do not want only memories with you, I want a lifetime of mornings and sunsets with you.',
+        'From talking day and night to meeting on June 10, you became my safe place.',
+        'That first kiss and our nervous, happy Domino\'s date still lives in my heart.',
         'Will you let me love you gently, honestly, and forever?'
       ]
     }
@@ -64,7 +75,7 @@ export const VALENTINE_WEEK_DAYS = [
     themeKey: 'teddy',
     interactionType: 'teddyHug',
     content: {
-      intro: 'Tap to charge this teddy with the hugs I owe you, Babbu.',
+      intro: 'Tap to charge this teddy with the hugs I owe you, Babbu, for every gym day and every moment we did life together.',
       milestones: [
         'Warm hug',
         'Long hug',
@@ -85,7 +96,7 @@ export const VALENTINE_WEEK_DAYS = [
       promises: [
         'I will listen first and protect your peace always.',
         'I will celebrate your wins like they are my own.',
-        'I will choose us even on ordinary and difficult days.'
+        'Even when distance is hard, I will choose us every single day.'
       ]
     }
   },

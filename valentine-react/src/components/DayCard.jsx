@@ -8,20 +8,76 @@ const SPECIAL_VALENTINE_CODE = '4569'
 
 function RoseBloom({ content }) {
   const [isOpen, setIsOpen] = useState(false)
+  const [roseLevel, setRoseLevel] = useState(1)
+  const bouquetLevels = content.bouquetLevels ?? [
+    'Budget bouquet',
+    'Decent bouquet',
+    'Soft romantic bouquet',
+    'Premium red roses',
+    'Queen bouquet unlocked'
+  ]
+  const activeBouquet = bouquetLevels[Math.min(roseLevel - 1, bouquetLevels.length - 1)]
+  const roseEmojis = Array.from({ length: Math.min(roseLevel + 2, 9) }, (_, index) => index)
+  const petals = Array.from({ length: 12 }, (_, index) => index)
 
   return (
-    <div className="mini-interaction">
+    <div className="mini-interaction rose-experience">
       <button type="button" className="ghost-button" onClick={() => setIsOpen((prev) => !prev)}>
-        {isOpen ? 'Keep It Close' : content.buttonLabel}
+        {isOpen ? 'Hide my confession' : content.buttonLabel}
       </button>
       <div className={`rose-quote ${isOpen ? 'show' : ''}`}>
-        <p>{content.intro}</p>
+        <p className="rose-main">{content.intro}</p>
+        {content.confession ? <p className="rose-confession">{content.confession}</p> : null}
         {isOpen ? (
-          <ul>
-            {content.lines.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
+          <>
+            <div className="rose-stage" aria-hidden="true">
+              {petals.map((petal) => (
+                <span
+                  key={`petal-${petal}`}
+                  className="rose-petal"
+                  style={{
+                    '--left': `${6 + (petal % 6) * 16}%`,
+                    '--delay': `${(petal % 5) * 0.28}s`,
+                    '--duration': `${3.2 + (petal % 3) * 0.5}s`
+                  }}
+                >
+                  ✿
+                </span>
+              ))}
+              {roseEmojis.map((rose) => (
+                <span
+                  key={`rose-${rose}`}
+                  className="rose-bloom"
+                  style={{
+                    '--left': `${8 + rose * 10}%`,
+                    '--delay': `${rose * 0.18}s`,
+                    '--size': `${1.24 + (rose % 3) * 0.16}rem`
+                  }}
+                >
+                  🌹
+                </span>
+              ))}
+            </div>
+
+            <p className="rose-level">
+              Bouquet level: <strong>{activeBouquet}</strong>
+            </p>
+
+            <button
+              type="button"
+              className="ghost-button rose-upgrade"
+              onClick={() => setRoseLevel((current) => Math.min(current + 1, bouquetLevels.length))}
+              disabled={roseLevel >= bouquetLevels.length}
+            >
+              {roseLevel >= bouquetLevels.length ? 'Maximum roses unlocked' : content.upgradeLabel ?? 'Upgrade bouquet'}
+            </button>
+
+            <ul>
+              {content.lines.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </>
         ) : null}
       </div>
     </div>
@@ -30,6 +86,10 @@ function RoseBloom({ content }) {
 
 function ChocolateReveal({ content }) {
   const [selected, setSelected] = useState(-1)
+  const isScoldChoice = selected === 3
+  const revealMessage = isScoldChoice
+    ? '4 chochlate mat kaha mote daat khrab ho jayenge, diet dekh and helathy kha'
+    : content.surprises[selected]
 
   return (
     <div className="mini-interaction">
@@ -46,7 +106,7 @@ function ChocolateReveal({ content }) {
           </button>
         ))}
       </div>
-      {selected >= 0 ? <p className="reveal-copy">{content.surprises[selected]}</p> : null}
+      {selected >= 0 ? <p className={`reveal-copy ${isScoldChoice ? 'reveal-copy-scold' : ''}`}>{revealMessage}</p> : null}
     </div>
   )
 }
