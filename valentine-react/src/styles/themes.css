@@ -1,0 +1,72 @@
+:root {
+  --bg: #fdf2eb;
+  --accent: #c81d43;
+  --card: rgba(255, 255, 255, 0.78);
+  --text: #2f1320;
+  --glow: rgba(200, 29, 67, 0.35);
+  --muted: rgba(47, 19, 32, 0.72);
+}
+
+.theme-rose {
+  --bg: #fdf2eb;
+  --accent: #cc2a5d;
+  --card: rgba(255, 250, 251, 0.82);
+  --text: #34111e;
+  --glow: rgba(204, 42, 93, 0.35);
+}
+
+.theme-propose {
+  --bg: #ffe8ef;
+  --accent: #b31241;
+  --card: rgba(255, 255, 255, 0.86);
+  --text: #2b0e1a;
+  --glow: rgba(179, 18, 65, 0.36);
+}
+
+.theme-chocolate {
+  --bg: #f7ece7;
+  --accent: #874720;
+  --card: rgba(255, 248, 241, 0.84);
+  --text: #2d1c12;
+  --glow: rgba(135, 71, 32, 0.36);
+}
+
+.theme-teddy {
+  --bg: #fff2df;
+  --accent: #d16c2f;
+  --card: rgba(255, 251, 246, 0.85);
+  --text: #302013;
+  --glow: rgba(209, 108, 47, 0.34);
+}
+
+.theme-promise {
+  --bg: #efe9ff;
+  --accent: #5442b5;
+  --card: rgba(250, 248, 255, 0.85);
+  --text: #1f1845;
+  --glow: rgba(84, 66, 181, 0.32);
+}
+
+.theme-hug {
+  --bg: #ffe9cc;
+  --accent: #cf5419;
+  --card: rgba(255, 247, 236, 0.84);
+  --text: #351f10;
+  --glow: rgba(207, 84, 25, 0.33);
+}
+
+.theme-kiss {
+  --bg: #ffdce7;
+  --accent: #c11c5a;
+  --card: rgba(255, 246, 249, 0.84);
+  --text: #370f1f;
+  --glow: rgba(193, 28, 90, 0.34);
+}
+
+.theme-valentine {
+  --bg: #fbe2ee;
+  --accent: #9f0f3f;
+  --card: rgba(255, 246, 250, 0.86);
+  --text: #2b0b19;
+  --glow: rgba(159, 15, 63, 0.38);
+}
